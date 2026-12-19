@@ -1,0 +1,27 @@
+# KIEMTECH PMU AI — prototype PWA
+
+## Contenu
+- `index.html` : application de démonstration.
+- `manifest.webmanifest` : identité PWA.
+- `sw.js` : cache hors ligne après premier chargement.
+- `icon.svg` : icône.
+
+## Tester
+Ouvrir `index.html` dans un navigateur permet de voir l'interface, mais l'installation PWA nécessite un hébergement HTTPS (ou localhost).
+
+## Installer sur Android
+1. Héberger le contenu de ce dossier sur un hébergement HTTPS.
+2. Ouvrir l'adresse HTTPS avec Chrome Android.
+3. Menu ⋮ > Installer l'application (ou Ajouter à l'écran d'accueil).
+4. Confirmer.
+
+## Obtenir un APK
+Après hébergement HTTPS, ouvrir l'URL de l'application dans PWABuilder (https://www.pwabuilder.com/), vérifier le manifeste et le service worker, puis choisir le paquet Android. La génération, la signature et la publication peuvent demander des étapes et frais séparés. Ce dossier est un projet source, pas un APK déjà compilé.
+
+## Limites actuelles
+- Les chevaux préchargés sont fictifs et clairement signalés comme démo.
+- Aucun flux PMU réel n'est connecté.
+- Aucun compte utilisateur, paiement, abonnement ou serveur n'est activé.
+- Les données saisies sont conservées uniquement dans le stockage local du navigateur.
+- Le classement est un calcul pédagogique pondéré : forme 40 %, régularité 30 %, aptitude 30 %. Ce n'est pas un modèle prédictif validé.
+- Avant une utilisation publique/commerciale, connecter une source de données hippiques autorisée, un backend sécurisé, une authentification et un prestataire de paiement conforme.

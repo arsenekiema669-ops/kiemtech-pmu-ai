@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10243a">
+<meta name="description" content="KIEMTECH PMU AI — démonstrateur d'analyse statistique hippique.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>KIEMTECH PMU AI</title>
+<style>
+:root{--navy:#10243a;--navy2:#183650;--gold:#e0ad4e;--bg:#f3f6fa;--ink:#182536;--muted:#65758a;--line:#dce4ed;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(135deg,var(--navy),#244866);color:white;padding:22px 18px 18px;border-radius:0 0 24px 24px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:850;letter-spacing:.3px;font-size:19px}.tag{font-size:11px;color:#d9e6f2;margin-top:4px}.pill{border:1px solid #ffffff50;border-radius:30px;padding:7px 10px;font-size:11px;color:#f5d89e}
+main{max-width:760px;margin:auto;padding:16px 14px 90px}.hero{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 6px 20px #152b4010}
+h1{font-size:22px;margin:0 0 6px}h2{font-size:17px;margin:0 0 12px}p{line-height:1.5}.muted{color:var(--muted);font-size:13px}.notice{background:#fff7e7;border:1px solid #f0d49a;color:#694b16;padding:11px 12px;border-radius:12px;font-size:12px;line-height:1.45;margin-top:12px}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}.tile{background:white;border:1px solid var(--line);border-radius:15px;padding:14px;text-align:left;min-height:90px;cursor:pointer;color:var(--ink)}.tile b{display:block;margin:5px 0}.tile span{font-size:12px;color:var(--muted)}.ico{font-size:22px}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.btn{border:0;background:var(--gold);color:#182536;padding:11px 14px;border-radius:11px;font-weight:750;cursor:pointer}.btn.dark{background:var(--navy);color:white}.btn.light{background:#eaf0f6;color:var(--navy)}.btn:disabled{opacity:.45}
+input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;margin:5px 0 10px}label{font-size:12px;font-weight:700;color:#43546a}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 7px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:11px;text-transform:uppercase}.score{font-weight:850;color:#986915}.rank{background:#fff5df;border-radius:8px;padding:4px 7px;font-weight:800}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}nav button{border:0;background:none;color:var(--muted);font-size:11px;padding:4px;cursor:pointer}nav button.active{color:var(--navy);font-weight:800}
+.page{display:none}.page.active{display:block}.small{font-size:11px;color:var(--muted)}.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{font-size:11px;padding:6px 9px;border-radius:20px;background:#edf2f7;color:#3c5269}
+footer{text-align:center;padding:12px;color:var(--muted);font-size:11px}
+@media(min-width:600px){main{padding-top:22px}.actions{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="brand">🏇 KIEMTECH PMU AI</div><div class="tag">ANALYSE STATISTIQUE · COURSES HIPPIQUES</div></div><div class="pill">DÉMO GRATUITE</div></div></header>
+<main>
+<section id="home" class="page active">
+ <div class="hero"><h1>Votre tableau de bord hippique</h1><p class="muted">Explorez les outils d'analyse, classez les partants et construisez des combinaisons à partir des données que vous fournissez.</p>
+ <div class="chips"><span class="chip">Classement statistique</span><span class="chip">Combinaisons</span><span class="chip">Historique local</span></div>
+ <div class="notice"><b>Mode démonstration :</b> les chevaux et notes préchargés sont fictifs. Aucune donnée PMU en direct n'est connectée. Les scores ne prédisent ni ne garantissent un résultat.</div></div>
+ <div class="actions">
+  <button class="tile" onclick="show('analysis')"><div class="ico">📊</div><b>Analyse</b><span>Évaluer les partants</span></button>
+  <button class="tile" onclick="show('combos')"><div class="ico">🏆</div><b>Combinaisons</b><span>Créer une sélection</span></button>
+  <button class="tile" onclick="show('data')"><div class="ico">🐎</div><b>Mes chevaux</b><span>Ajouter des données</span></button>
+  <button class="tile" onclick="show('history')"><div class="ico">🗂️</div><b>Historique</b><span>Retrouver vos analyses</span></button>
+ </div>
+ <div class="panel"><div class="row"><h2>Course de démonstration</h2><span class="chip">Fictive</span></div><div class="muted">Prix exemple · 2 150 m · 8 partants</div><button class="btn dark" style="width:100%;margin-top:12px" onclick="runAnalysis()">Analyser la course exemple</button></div>
+</section>
+
+<section id="analysis" class="page">
+ <div class="row"><h2>Classement statistique</h2><span class="chip">Démo</span></div>
+ <div class="panel"><p class="muted">Score indicatif calculé à partir des notes de forme, régularité et aptitude saisies dans cette démonstration.</p><div id="ranking"></div><button class="btn dark" onclick="saveAnalysis()" style="width:100%;margin-top:12px">Enregistrer ce classement</button></div>
+</section>
+
+<section id="combos" class="page">
+ <h2>Générateur de combinaisons</h2>
+ <div class="panel"><label>Nombre de chevaux à sélectionner</label><select id="comboSize"><option value="5">5 chevaux — Quinté+</option><option value="4">4 chevaux — Quarté+</option><option value="3">3 chevaux — Tiercé+</option><option value="2">2 chevaux — Couplé</option></select>
+ <label>Nombre de combinaisons proposées</label><select id="comboCount"><option>3</option><option>5</option><option>10</option></select>
+ <button class="btn dark" style="width:100%" onclick="makeCombos()">Générer les combinaisons</button></div>
+ <div class="panel" id="comboResults"><p class="muted">Les combinaisons seront établies à partir du classement de démonstration.</p></div>
+ <div class="notice">Une combinaison générée n'est pas une garantie de gain. Vérifiez les partants, non-partants et conditions officielles avant toute décision.</div>
+</section>
+
+<section id="data" class="page">
+ <h2>Données des chevaux</h2>
+ <div class="panel"><label>Nom du cheval</label><input id="horseName" placeholder="Ex. Étoile du Sahel">
+ <label>Numéro</label><input id="horseNumber" type="number" min="1" max="99" placeholder="Ex. 7">
+ <label>Note de forme (0 à 10)</label><input id="form" type="number" min="0" max="10" step=".1" value="5">
+ <label>Régularité (0 à 10)</label><input id="regularity" type="number" min="0" max="10" step=".1" value="5">
+ <label>Aptitude distance/hippodrome (0 à 10)</label><input id="aptitude" type="number" min="0" max="10" step=".1" value="5">
+ <button class="btn dark" style="width:100%" onclick="addHorse()">Ajouter le cheval</button></div>
+ <div class="panel"><div class="row"><b>Partants enregistrés</b><button class="btn light" onclick="resetDemo()">Réinitialiser démo</button></div><div id="horseList"></div></div>
+ <p class="small">Les informations saisies restent dans le stockage local de ce navigateur sur cet appareil.</p>
+</section>
+
+<section id="history" class="page">
+ <h2>Historique des analyses</h2><div class="panel" id="historyList"><p class="muted">Aucune analyse enregistrée.</p></div>
+</section>
+
+<section id="account" class="page">
+ <h2>Espace membre — aperçu</h2>
+ <div class="panel"><span class="chip">Fonctionnalité à connecter</span><h2 style="margin-top:12px">Abonnements KIEMTECH</h2><p class="muted">La connexion sécurisée, les paiements Mobile Money et les droits Premium ne sont pas activés dans cette démo.</p>
+ <div class="panel"><b>Découverte</b><p class="muted">Accès aux fonctions de démonstration.</p></div>
+ <div class="panel"><b>Premium</b><p class="muted">À configurer : analyses étendues, synchronisation et historique en ligne.</p></div></div>
+</section>
+<footer>KIEMTECH PMU AI · Prototype de démonstration · Jouez de manière responsable.</footer>
+</main>
+<nav>
+<button class="active" data-page="home" onclick="show('home')">⌂<br>Accueil</button>
+<button data-page="analysis" onclick="show('analysis')">▤<br>Analyse</button>
+<button data-page="combos" onclick="show('combos')">♜<br>Combinaisons</button>
+<button data-page="data" onclick="show('data')">🐎<br>Chevaux</button>
+<button data-page="account" onclick="show('account')">☻<br>Compte</button>
+</nav>
+<script>
+const demo=[
+ {name:"Aigle du Faso",number:1,form:8.5,regularity:8,aptitude:7},
+ {name:"Belle Étoile",number:2,form:7,regularity:9,aptitude:8},
+ {name:"Cavalier Bleu",number:3,form:9,regularity:6,aptitude:8},
+ {name:"Dame de Nuit",number:4,form:6.5,regularity:8,aptitude:9},
+ {name:"Éclair Royal",number:5,form:8,regularity:7,aptitude:7.5},
+ {name:"Fleur du Désert",number:6,form:7.5,regularity:7,aptitude:8.5},
+ {name:"Grand Sahel",number:7,form:6,regularity:8.5,aptitude:7},
+ {name:"Horizon d'Or",number:8,form:8,regularity:7.5,aptitude:8}
+];
+let horses=JSON.parse(localStorage.getItem("kpmu_horses")||"null")||demo;
+let ranked=[];
+function score(h){return +(h.form*.4+h.regularity*.3+h.aptitude*.3).toFixed(2)}
+function save(){localStorage.setItem("kpmu_horses",JSON.stringify(horses))}
+function show(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));if(id==="analysis")renderRanking();if(id==="data")renderHorses();if(id==="history")renderHistory();window.scrollTo(0,0)}
+function runAnalysis(){ranked=[...horses].sort((a,b)=>score(b)-score(a));renderRanking();show("analysis")}
+function renderRanking(){if(!ranked.length)ranked=[...horses].sort((a,b)=>score(b)-score(a));document.getElementById("ranking").innerHTML=ranked.length?`<table><thead><tr><th>Rang</th><th>Cheval</th><th>N°</th><th>Score</th></tr></thead><tbody>${ranked.map((h,i)=>`<tr><td><span class="rank">${i+1}</span></td><td>${esc(h.name)}</td><td>${h.number}</td><td class="score">${score(h)}/10</td></tr>`).join("")}</tbody></table>`:"<p class='muted'>Ajoutez des chevaux pour lancer l'analyse.</p>"}
+function makeCombos(){if(!ranked.length)ranked=[...horses].sort((a,b)=>score(b)-score(a));let size=+document.getElementById("comboSize").value,count=+document.getElementById("comboCount").value;if(ranked.length<size){alert("Ajoutez au moins "+size+" chevaux.");return}let out=[];for(let i=0;i<count;i++){let start=i%(ranked.length-size+1);let chosen=ranked.slice(start,start+size);out.push(chosen.map(h=>h.number).join(" - "))}document.getElementById("comboResults").innerHTML="<b>Propositions issues du classement</b>"+out.map((c,i)=>`<p><span class='rank'>${i+1}</span> &nbsp; ${c}</p>`).join("")}
+function addHorse(){let name=document.getElementById("horseName").value.trim(),number=+document.getElementById("horseNumber").value;if(!name||!number){alert("Indiquez le nom et le numéro.");return}if(horses.some(h=>h.number===number)){alert("Ce numéro existe déjà.");return}horses.push({name,number,form:val("form"),regularity:val("regularity"),aptitude:val("aptitude")});save();document.getElementById("horseName").value="";document.getElementById("horseNumber").value="";renderHorses();ranked=[]}
+function val(id){let n=+document.getElementById(id).value;return Math.max(0,Math.min(10,n))}
+function renderHorses(){document.getElementById("horseList").innerHTML=horses.map(h=>`<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><span><b>${h.number}. ${esc(h.name)}</b><br><span class="small">Forme ${h.form} · Régularité ${h.regularity} · Aptitude ${h.aptitude}</span></span><button class="btn light" onclick="removeHorse(${h.number})">Supprimer</button></div>`).join("")||"<p class='muted'>Aucun cheval.</p>"}
+function removeHorse(n){horses=horses.filter(h=>h.number!==n);save();ranked=[];renderHorses()}
+function resetDemo(){if(confirm("Réinitialiser les données de démonstration ?")){horses=[...demo];save();ranked=[];renderHorses()}}
+function saveAnalysis(){if(!ranked.length)ranked=[...horses].sort((a,b)=>score(b)-score(a));let hist=JSON.parse(localStorage.getItem("kpmu_history")||"[]");hist.unshift({date:new Date().toLocaleString("fr-FR"),items:ranked.slice(0,5).map(h=>h.number+" "+h.name)});localStorage.setItem("kpmu_history",JSON.stringify(hist.slice(0,30)));alert("Classement enregistré sur cet appareil.");}
+function renderHistory(){let hist=JSON.parse(localStorage.getItem("kpmu_history")||"[]");document.getElementById("historyList").innerHTML=hist.length?hist.map(x=>`<div style="padding:9px 0;border-bottom:1px solid var(--line)"><b>${esc(x.date)}</b><p class="muted">${x.items.map(esc).join(" · ")}</p></div>`).join(""):"<p class='muted'>Aucune analyse enregistrée.</p>"}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+renderRanking();renderHorses();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+</script>
+</body></html>
