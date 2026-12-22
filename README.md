@@ -20,6 +20,20 @@ Comptes, historique et statistiques sont stockés dans Supabase
 (`user_metadata.kiemtech.picks`), la clé utilisée dans `config.js` est la clé
 publique du projet.
 
+## Connexion Google
+
+1. Google Cloud Console → API et services → Identifiants → « Créer des identifiants »
+   → ID client OAuth (application Web). URI de redirection autorisé :
+   `https://rxbqwxulliondaqygnml.supabase.co/auth/v1/callback`
+2. Supabase → Authentication → Sign In / Providers → Google : coller l'ID client
+   et le secret, activer.
+3. Supabase → Authentication → URL Configuration : Site URL
+   `https://arsenekiema669-ops.github.io/kiemtech-pmu-ai/` et ajouter la même
+   adresse dans « Redirect URLs ».
+
+Le bouton « Continuer avec Google » apparaît automatiquement dans l'application
+dès que le fournisseur est actif.
+
 ## Données
 
 - `kiemtech_pmu_ia.py` interroge l'API publique PMU (partants, conditions) et

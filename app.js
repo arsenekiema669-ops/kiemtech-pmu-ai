@@ -11,6 +11,7 @@
     session: null,   // { access_token, refresh_token, expires_at }
     user: null,      // { id, email, created_at, user_metadata }
     races: null,
+    providers: null,
     error: ""
   };
 
@@ -125,6 +126,46 @@
     if (s && s.access_token) {
       fetch(API + "/auth/v1/logout", { method: "POST", headers: headers() }).catch(function () {});
     }
+  }
+
+  function fetchSettings() {
+    return fetch(API + "/auth/v1/settings", { headers: { apikey: KEY } })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { state.providers = (j && j.external) || {}; return state.providers; })
+      .catch(function () { state.providers = {}; return state.providers; });
+  }
+
+  function returnUrl() {
+    return location.origin + location.pathname;
+  }
+
+  function googleSignIn() {
+    if (!state.providers || !state.providers.google) {
+      msg("La connexion Google n'est pas encore activée côté Supabase : elle le sera dès que le fournisseur sera configuré.", true);
+      return;
+    }
+    var url = API + "/auth/v1/authorize?provider=google&flow_type=implicit&redirect_to=" +
+      encodeURIComponent(returnUrl());
+    location.href = url;
+  }
+
+  /* Session renvoyée par Google dans l'URL (#access_token=...). */
+  function sessionFromHash() {
+    var raw = (location.hash || "").replace(/^#/, "");
+    if (!raw) return null;
+    var p = new URLSearchParams(raw);
+    if (p.get("error_description") || p.get("error")) {
+      msg(String(p.get("error_description") || p.get("error")).replace(/\+/g, " "), true);
+    }
+    var at = p.get("access_token");
+    if (!at) return null;
+    var s = {
+      access_token: at,
+      refresh_token: p.get("refresh_token") || "",
+      expires_at: Number(p.get("expires_at")) || Math.floor(Date.now() / 1000) + 3600
+    };
+    try { history.replaceState(null, "", returnUrl()); } catch (e) { /* ignore */ }
+    return s;
   }
 
   /* ---------------------------------------------------------------- picks */
@@ -477,6 +518,8 @@
       }).catch(function () { msg("Connexion impossible, réessayez.", true); });
     });
 
+    if (el("btnGoogle")) el("btnGoogle").addEventListener("click", googleSignIn);
+
     el("btnLogout").addEventListener("click", function () {
       logout();
       msg("Vous êtes déconnecté.");
@@ -486,8 +529,11 @@
 
   function boot() {
     bind();
-    var s = loadSession();
+    var fromHash = sessionFromHash();
+    if (fromHash) saveSession(fromHash);
+    var s = fromHash || loadSession();
     state.session = s || null;
+    fetchSettings();
     loadRaces().then(function () {
       renderCourses(); renderIA(); renderHomeStats();
       if (!state.session) { renderAuth(); renderHistory(); renderStats(); return; }
