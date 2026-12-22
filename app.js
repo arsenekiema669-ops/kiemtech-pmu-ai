@@ -71,14 +71,18 @@
     return fetch(API + "/auth/v1/signup", {
       method: "POST", headers: headers(),
       body: JSON.stringify({ email: email, password: password })
-    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); });
+    }).then(function (r) {
+      return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; });
+    });
   }
 
   function login(email, password) {
     return fetch(API + "/auth/v1/token?grant_type=password", {
       method: "POST", headers: headers(),
       body: JSON.stringify({ email: email, password: password })
-    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); });
+    }).then(function (r) {
+      return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; });
+    });
   }
 
   function refresh() {
@@ -442,7 +446,14 @@
       e.preventDefault();
       msg("Création du compte…");
       signup(el("suEmail").value.trim(), el("suPass").value).then(function (res) {
-        if (!res.ok) { msg(authError(res.j, "Impossible de créer le compte."), true); return; }
+        if (!res.ok) {
+          if (res.status === 429) {
+            msg("Trop de demandes d'inscription en ce moment (limite d'envoi d'e-mails). Réessayez dans une heure.", true);
+          } else {
+            msg(authError(res.j, "Impossible de créer le compte."), true);
+          }
+          return;
+        }
         if (res.j && res.j.access_token) {
           saveSession({ access_token: res.j.access_token, refresh_token: res.j.refresh_token, expires_at: res.j.expires_at });
           msg("Compte créé, vous êtes connecté.");
