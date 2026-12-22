@@ -534,6 +534,32 @@ footer{font-size:12px;color:#5b6b61;margin-top:18px}
 
 
 
+def build_day_json(date, path, max_reunion=5, draws=25000, workers=6):
+    """Écrit les données du jour en JSON (pour l'application web)."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    races = day_races(date, max_reunion=max_reunion)
+
+    def one(item):
+        r, c = item
+        try:
+            return analyse_race(date, r, c, draws=draws)
+        except Exception:
+            return None
+
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        results = [x for x in ex.map(one, races) if x]
+    results.sort(key=lambda x: (x["reunion"]["num"], x["course"]["num"]))
+    payload = {
+        "date": date.isoformat(),
+        "genere_le": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "courses": results,
+    }
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
+    return len(results), len(races)
+
+
 def render_app(results, date):
     """Application HTML autonome : une course par bloc, sans JavaScript."""
     d = date.strftime("%d/%m/%Y")
@@ -671,10 +697,16 @@ def main(argv=None):
     ap.add_argument("--html", help="écrit aussi une page HTML à ce chemin")
     ap.add_argument("--app", help="écrit l'application HTML du jour (toutes les courses)")
     ap.add_argument("--json", action="store_true", help="sortie JSON")
+    ap.add_argument("--data", help="écrit les données du jour en JSON (races.json)")
     ap.add_argument("--draws", type=int, default=120000, help="simulations Monte-Carlo (défaut 120000)")
     a = ap.parse_args(argv)
 
     date = dt.date.fromisoformat(a.date) if a.date else dt.date.today()
+
+    if a.data:
+        n_ok, n_all = build_day_json(date, a.data)
+        print("Données écrites : %s (%d courses sur %d)" % (a.data, n_ok, n_all))
+        return 0
 
     if a.app:
         n_ok, n_all = build_app(date, a.app)

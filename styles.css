@@ -1,0 +1,104 @@
+:root{
+  --ink:#15251b; --mut:#5b6b61; --line:#dde5df; --bg:#f5f7f5;
+  --green:#1f6f4a; --dark:#123524; --card:#ffffff; --gold:#e0ad4e;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.45}
+.wrap{max-width:880px;margin:0 auto;padding:0 14px}
+header.top{background:var(--dark);color:#f3f7f2;padding:20px 0 16px}
+header .kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a9c8b3;margin:0 0 4px}
+header h1{font-size:23px;margin:0 0 4px}
+header .sub{font-size:13px;color:#cfe0d4;margin:0}
+
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;background:#0f2a1d;position:sticky;top:0;z-index:10}
+nav.tabs button{white-space:nowrap;border:1px solid #2a4a37;background:#163527;color:#dbe8df;font:inherit;font-size:12px;padding:6px 10px;border-radius:999px;cursor:pointer}
+nav.tabs button.on{background:#e9f3ec;color:var(--dark);border-color:#e9f3ec;font-weight:700}
+
+main{padding:14px 0 30px}
+.view{display:none}
+.view.on{display:block}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:17px;margin:0 0 6px}
+.card h3{font-size:15px;margin:0 0 6px}
+.hero h2{font-size:19px}
+.muted{color:var(--mut);font-size:13px;margin:0 0 8px}
+.fine{color:var(--mut);font-size:11px;margin:8px 0 0}
+.hide{display:none !important}
+.msg{font-size:13px;margin:10px 0 0;color:var(--green)}
+.msg.err{color:#a8321f}
+
+label{display:block;font-size:12px;font-weight:600;color:#43546a;margin:10px 0 4px}
+input{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff}
+.btn{width:100%;margin-top:12px;border:0;background:var(--green);color:#fff;padding:12px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
+.btn:disabled{opacity:.5}
+.btn.ghost{background:#eef3ef;color:var(--dark)}
+.btn.small{width:auto;margin:0;padding:8px 14px;font-size:12.5px;border-radius:999px;white-space:nowrap}
+.link{border:0;background:none;color:var(--green);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:0}
+.switch{font-size:13px;color:var(--mut);margin:10px 0 0}
+
+.statsline{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}
+.statsline div{font-size:12px;color:var(--mut)}
+.statsline b{display:block;font-size:17px;color:var(--green)}
+
+.steps{margin:0;padding-left:18px;font-size:13px;color:#33463a}
+.steps li{margin:4px 0}
+
+/* courses */
+.race h3{font-size:16px;margin:0 0 2px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bq{background:var(--green);color:#fff;font-size:10px;letter-spacing:.04em;text-transform:uppercase;padding:2px 6px;border-radius:4px}
+.meta{font-size:12px;color:var(--mut);margin:0 0 10px}
+.arr{text-align:center;border:1px dashed #cfe0d4;background:#f6faf7;border-radius:10px;padding:10px}
+.arr .lab{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.arr .val{font-size:25px;font-weight:700;color:var(--green);letter-spacing:.04em}
+.tops{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+.top3{background:#f6faf7;border:1px solid var(--line);border-radius:9px;padding:8px 5px;font-size:12px;text-align:center}
+.top3 .tn{display:inline-flex;width:23px;height:23px;border-radius:50%;background:var(--dark);color:#fff;align-items:center;justify-content:center;font-size:12px;font-weight:700;margin-bottom:4px}
+.top3 b{display:block;font-size:12px}
+.top3 small{display:block;color:var(--mut);font-size:10px}
+.top3 em{display:block;color:var(--green);font-style:normal;font-weight:700;margin-top:2px;font-size:12px}
+.jeux{margin:2px 0 4px}
+.jl{display:flex;gap:8px;align-items:baseline;padding:6px 0;border-top:1px solid #eef2ef;flex-wrap:wrap}
+.jl-t{flex:0 0 100px;color:var(--mut);font-size:10px;text-transform:uppercase;letter-spacing:.04em}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{background:#f2f8f4;border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-size:12px;font-weight:600}
+.chip em{font-style:normal;font-weight:400;color:var(--mut);margin-left:4px;font-size:11px}
+details{margin-top:6px}
+summary{cursor:pointer;font-size:13px;color:var(--green);padding:6px 0}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:2px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);border-bottom:1px solid var(--line);padding:6px}
+td{padding:7px 6px;border-bottom:1px solid #eef2ef;vertical-align:middle}
+tr:last-child td{border:0}
+td.n{width:26px;font-weight:700;text-align:center}
+td small{display:block;color:var(--mut);font-size:11px}
+td.c{width:50px;white-space:nowrap}
+td.p{width:98px;font-size:12px;white-space:nowrap}
+td.p i{display:block;height:4px;background:var(--green);border-radius:2px;margin-top:3px}
+.racefoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.racefoot .fine{margin:0}
+
+/* historique */
+.hist{border-top:1px solid #eef2ef;padding:10px 0;font-size:13px}
+.hist:first-child{border-top:0}
+.hist .h-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hist .h-t{font-weight:700}
+.hist .h-m{color:var(--mut);font-size:12px}
+.tag{font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);background:#f6faf7;color:var(--mut)}
+.tag.gagne{background:#e8f5ec;color:#1f6f4a;border-color:#bfe0cb}
+.tag.perdu{background:#fbeeea;color:#a8321f;border-color:#f0cdc4}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 10px;font-size:12px;cursor:pointer}
+
+/* stats */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.grid .g{background:#f6faf7;border:1px solid var(--line);border-radius:10px;padding:10px}
+.grid .g b{display:block;font-size:20px;color:var(--green)}
+.grid .g span{font-size:11px;color:var(--mut)}
+.legend{font-size:12px;color:var(--mut);margin:6px 0 0;padding-left:16px}
+.foot{font-size:11px;color:var(--mut);padding-bottom:30px}
+
+@media(min-width:640px){
+  .grid{grid-template-columns:repeat(4,1fr)}
+  header h1{font-size:26px}
+}
