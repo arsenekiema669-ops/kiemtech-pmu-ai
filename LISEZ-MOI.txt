@@ -1,4 +1,14 @@
-# KIEMTECH PMU AI — prototype PWA
+# KIEMTECH PMU IA — application réelle
+
+L'application publiée (index.html) est générée automatiquement chaque matin à
+partir des données PMU du jour : arrivée probable, cotes, chances de chaque
+cheval, couplé gagnant, couplé placé et trio.
+
+Adresse : https://arsenekiema669-ops.github.io/kiemtech-pmu-ai/
+
+Le prototype d'origine (données fictives) est conservé dans le dossier demo/.
+
+# Prototype (dossier demo/)
 
 ## Contenu
 - `index.html` : application de démonstration.

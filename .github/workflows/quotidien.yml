@@ -1,0 +1,35 @@
+name: KIEMTECH PMU IA — mise à jour quotidienne
+
+on:
+  schedule:
+    - cron: "30 5 * * *"   # 05:30 UTC chaque matin
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: quotidien
+  cancel-in-progress: true
+
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Générer l'application du jour
+        run: python kiemtech_pmu_ia.py --app index.html
+      - name: Publier
+        run: |
+          git config user.name "KIEMTECH PMU IA"
+          git config user.email "actions@users.noreply.github.com"
+          git add index.html
+          if git diff --staged --quiet; then
+            echo "Page inchangée, rien à publier."
+          else
+            git commit -m "Mise à jour du $(date -u +'%d/%m/%Y')"
+            git push
+          fi
